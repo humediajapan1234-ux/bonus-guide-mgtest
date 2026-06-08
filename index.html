@@ -80,13 +80,6 @@ h1 { font-size: 15px; font-weight: 500; color: #1a1a1a; margin-bottom: 0.25rem; 
   <button class="tab-btn" onclick="showPage('calc', this)">事務所収益計算</button>
 </div>
 
-<div style="display:flex;gap:8px;align-items:center;margin-bottom:1rem;background:#fff;border:0.5px solid #ddd;border-radius:10px;padding:0.625rem 0.875rem;">
-  <span style="font-size:12px;color:#555;font-weight:600;white-space:nowrap;">全体比率：</span>
-  <button id="gpct-15" onclick="setGlobalPct(0.15)" style="flex:1;padding:7px;font-size:13px;font-weight:700;border:0.5px solid #1E6FA8;border-radius:7px;background:#1E6FA8;color:#fff;cursor:pointer;">15%</button>
-  <button id="gpct-30" onclick="setGlobalPct(0.30)" style="flex:1;padding:7px;font-size:13px;font-weight:700;border:0.5px solid #ccc;border-radius:7px;background:#f0ede8;color:#666;cursor:pointer;">30%</button>
-  <span id="gpct-label" style="font-size:11px;color:#1E6FA8;font-weight:600;white-space:nowrap;">現在: 15%</span>
-</div>
-
 <div id="overview" class="page active">
   <div class="info-box">
     TikTokライブ配信の報酬制度の説明です。事務所の収益は以下の3つの組み合わせで構成されます。
@@ -739,29 +732,6 @@ const lvData = {
 var GLOBAL_PCT = 0.15;
 var liverPcts  = {};
 
-function setGlobalPct(pct) {
-  GLOBAL_PCT = pct;
-  var b15 = document.getElementById('gpct-15');
-  var b30 = document.getElementById('gpct-30');
-  var lbl = document.getElementById('gpct-label');
-  if (pct === 0.15) {
-    b15.style.background='#1E6FA8'; b15.style.color='#fff'; b15.style.borderColor='#1E6FA8';
-    b30.style.background='#f0ede8'; b30.style.color='#666'; b30.style.borderColor='#ccc';
-  } else {
-    b30.style.background='#1E6FA8'; b30.style.color='#fff'; b30.style.borderColor='#1E6FA8';
-    b15.style.background='#f0ede8'; b15.style.color='#666'; b15.style.borderColor='#ccc';
-  }
-  if (lbl) lbl.textContent = '現在: ' + Math.round(pct * 100) + '%';
-  var activeLv = document.querySelector('#lv-selector .lv-btn.active');
-  if (activeLv) {
-    var lvNum = [].indexOf.call(document.querySelectorAll('#lv-selector .lv-btn'), activeLv) + 1;
-    showLv(lvNum);
-  }
-  document.querySelectorAll('[id^="rak-result-"]').forEach(function(el){ el.style.display = 'none'; });
-  if (document.getElementById('rev-result') &&
-      document.getElementById('rev-result').style.display !== 'none') calcRevenue();
-  renderRevExamples();
-}
 
 function setLiverPct(id, pct) {
   liverPcts[String(id)] = pct;
